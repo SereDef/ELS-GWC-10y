@@ -1,0 +1,92 @@
+Loaded verywise 1.3.10
+── Linear model ──────────────────────────────────────────── verywise v1.3.10 ──
+• Outcome: Left hemisphere - White/gray matter intensity ratio
+• Model: ~ pre_life_events_z + pre_contextual_risk_z + pre_parental_risk_z +
+  pre_interpersonal_risk_z + age + sex
+
+── User input validation and set-up ────────────────────────────────────────────
+⠙ Input and output paths
+! `outp_dir` specified
+  ('/gpfs/work2/0/einf1049/scratch/sdefina/PhD/ELS-GWC-10y/results/pre_domains')
+  does not exist.
+⠙ Input and output paths  I'll try to create it.
+⠙ Input and output paths✔ Input and output paths [31ms]
+
+⠙ Check settings and prepare environment
+ℹ Using FreeSurfer version 6.0.0
+⠙ Check settings and prepare environment✔ Check settings and prepare environment [946ms]
+
+⠙ Load and transform phenotype
+✔ Load and transform phenotype [2.3s]
+
+• Phenotype: 30 datasets of dimensions 2285 x 235.
+
+── Brain data processing ───────────────────────────────────────────────────────
+⠙ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/PhD/ELS…
+✔ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/PhD/ELS…
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 17,649 vertices (11%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [9.1s]
+
+→ Ready to run 146193 models (split in 147 chunks).
+
+── Statistical model fitting ───────────────────────────────────────────────────
+⠙ Pre-compute design matrices
+✔ Pre-compute design matrices [47ms]
+
+ℹ model includes 7 parameters and 2278 residual degrees of freedom
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [79ms]
+
+⠙ Fitting linear models... this may take some time
+ℹ Check the 'lh.w_g.pct.progress.log' file for updates.
+⠙ Fitting linear models... this may take some timeUsing cluster of 64 workers
+⠙ Fitting linear models... this may take some time✔ Fitting linear models... this may take some time [51.5s]
+
+
+── Post-processing ─────────────────────────────────────────────────────────────
+ℹ Convert coefficients, SEs, and p-values to .mgh format
+✔ Convert coefficients, SEs, and p-values to .mgh format [16.5s]
+
+Model fit summary
+• R²:          0.0156 [4e-04, 0.0862] * median [range]
+• Adjusted R²: 0.013 [-0.0023, 0.0837]
+• Residual SD: 3.4599 [1.5536, 5.4143]
+• AIC:         12165.9941 [8506.9805, 14212.4512]
+ℹ Estimated smoothness = 16
+⠙ Clusterwise correction (MCZ)
+✔ Clusterwise correction (MCZ) [14.2s]
+
+ℹ MCZ cluster-wise correction
+Model estimates
+• (Intercept):              1 clusters  | 37.8245 [17.206, 47.1199] * median
+  coef [range]
+• pre_life_events_z:        0 clusters  |
+• pre_contextual_risk_z:    7 clusters  | -0.1462 [-0.4828, 0.1807]
+• pre_parental_risk_z:      0 clusters  |
+• pre_interpersonal_risk_z: 0 clusters  |
+• age:                      7 clusters  | -0.3816 [-1.1747, 0.3734]
+• sexFemale:                3 clusters  | -0.4611 [-1.4752, 1.1158]
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+$coef
+A Filebacked Big Matrix of type 'float' with 7 rows and 163842 columns.
+
+$se
+A Filebacked Big Matrix of type 'float' with 7 rows and 163842 columns.
+
+$p
+A Filebacked Big Matrix of type 'float' with 7 rows and 163842 columns.
+
+$mfit
+A Filebacked Big Matrix of type 'float' with 4 rows and 163842 columns.
+
+$resid
+A Filebacked Big Matrix of type 'float' with 2285 rows and 163842 columns.
+
+$mcz_clust
+A Filebacked Big Matrix of type 'float' with 7 rows and 163842 columns.
+

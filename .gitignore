@@ -2,6 +2,29 @@
 .ipynb_checkpoints/
 .DS_Store
 
+
+
+# Ignore all result files by default
+results/
+results/ss
+
+# But allow traversal into result subdirectories
+!results/**/
+
+# Keep summaries
+!*.summary.yml
+# Keep coefficient maps
+!*.coef.mgh
+# ICC maps
+!*.aic.mgh
+!*.r2*.mgh
+# Keep cluster-wise occurrence-number maps
+!*.cache.th30.abs.sig.ocn.mgh
+!*.p.mgh
+# Keep stack-to-term mapping files
+!stack_names.txt
+
+
 ELS_ICM_QDECR.log
 
 src_shiny_app/__pycache__/

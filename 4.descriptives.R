@@ -4,11 +4,11 @@
 library(mice)
 library(dplyr)
 
-project_dir <- "/home/r057600/ELS_ICM"
-setwd(project_dir)
+proj_dir <- "/gpfs/work2/0/einf1049/scratch/sdefina/PhD"
+data_dir <- file.path(proj_dir, "data")
 
-# sample <- readRDS(file.choose())
-sample <- readRDS(file.path(project_dir, "Data/ELS_brain_sample.rds"))
+sample <- readRDS(file.path(data_dir, "ELS_brain_sample_rev1.rds"))
+sample <- readRDS(file.path(data_dir, "imputation_list_full.rds"))
 
 print(cor(complete(sample,0)[c('prenatal_stress', 'postnatal_stress')], use='pairwise.complete.obs'))
 
@@ -48,11 +48,14 @@ summ1 <- cont_summ(c('prenatal_stress',
                      'post_life_events','post_contextual_risk','post_parental_risk','post_interpersonal_risk','post_direct_victimization', 
                      'age', 'mean_cortical_thickness_lh', 'mean_cortical_thickness_rh'))
 
-summ2 <- do.call('rbind', lapply(c('sex', 'ethnicity', 'prenatal_smoking', 'prenatal_alcohol', 'm_education'), cate_summ))
+summ2 <- do.call('rbind', lapply(c('sex', 'ethnicity', # 'prenatal_smoking', 
+                                   # 'prenatal_alcohol', 'm_education', 
+                                   'p_education', 'income_once'
+                                   ), cate_summ))
 
 total_summ <- rbind(summ1,summ2)
 
-write.csv(total_summ, paste0(project_dir,'/Table1.csv'))
+write.csv(total_summ, file.path(proj_dir,'Table1.csv'))
 
 
 # Add complete dateset descriptives for supplement =======================================================================================

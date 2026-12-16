@@ -1,0 +1,277 @@
+model: ~ postnatal_stress_z + age + sex
+model_type: linear model
+n_datasets: 30
+n_observations: 2285
+n_observations_effective: 2285
+residual_df: 2281
+weights: none
+n_vertices: 163842
+n_vertices_effective: 145736
+pvalue_method: t
+multiple_testing_correction: mcz
+model_fit:
+  R²:
+    min: 0.0001
+    median: 0.0116
+    max: 0.08
+  Adjusted R²:
+    min: -0.0012
+    median: 0.0103
+    max: 0.0788
+  Residual SD:
+    min: 1.5581
+    median: 3.5628
+    max: 5.4282
+  AIC:
+    min: 8517.2842
+    median: 12296.9268
+    max: 14221.1963
+results:
+  mcz:
+    (Intercept):
+      n_clusters: 1
+      coef_summary:
+        min: 16.1384
+        median: 35.222
+        max: 43.4411
+      cluster_summary:
+      - cluster_id: 1
+        cluster_size: 145674
+        cluster_area: 74719.82
+        cluster_p: 0.0001
+        peak_id: 0
+        peak_ROI: precentral
+        min_coef: 16.1384144
+        median_coef: 35.2245617
+        max_coef: 43.4411049
+    postnatal_stress_z:
+      n_clusters: 9
+      coef_summary:
+        min: -0.5878
+        median: -0.2031
+        max: 0.1464
+      cluster_summary:
+      - cluster_id: 1
+        cluster_size: 36417
+        cluster_area: 16551.72
+        cluster_p: 0.0001
+        peak_id: 158151
+        peak_ROI: inferiorparietal
+        min_coef: -0.5877517
+        median_coef: -0.3079571
+        max_coef: -0.1623317
+      - cluster_id: 2
+        cluster_size: 2850
+        cluster_area: 1476.2
+        cluster_p: 0.0001
+        peak_id: 162369
+        peak_ROI: fusiform
+        min_coef: -0.5473962
+        median_coef: -0.2848095
+        max_coef: -0.171335
+      - cluster_id: 3
+        cluster_size: 2930
+        cluster_area: 1091.13
+        cluster_p: 0.0001
+        peak_id: 103414
+        peak_ROI: paracentral
+        min_coef: -0.4137851
+        median_coef: -0.2826403
+        max_coef: -0.2066035
+      - cluster_id: 4
+        cluster_size: 2118
+        cluster_area: 1042.63
+        cluster_p: 0.0001
+        peak_id: 55522
+        peak_ROI: precuneus
+        min_coef: -0.3628218
+        median_coef: -0.2125091
+        max_coef: -0.1195996
+      - cluster_id: 5
+        cluster_size: 807
+        cluster_area: 541.41
+        cluster_p: 0.0001
+        peak_id: 86305
+        peak_ROI: cuneus
+        min_coef: -0.2564505
+        median_coef: -0.2175364
+        max_coef: -0.1330005
+      - cluster_id: 6
+        cluster_size: 876
+        cluster_area: 503.51
+        cluster_p: 0.0001
+        peak_id: 13738
+        peak_ROI: parstriangularis
+        min_coef: -0.3323446
+        median_coef: -0.2774244
+        max_coef: -0.2235138
+      - cluster_id: 7
+        cluster_size: 543
+        cluster_area: 445.77
+        cluster_p: 0.0001
+        peak_id: 98172
+        peak_ROI: lateraloccipital
+        min_coef: -0.2316674
+        median_coef: -0.2053351
+        max_coef: -0.1642703
+      - cluster_id: 8
+        cluster_size: 780
+        cluster_area: 394.81
+        cluster_p: 0.0003
+        peak_id: 144848
+        peak_ROI: superiorfrontal
+        min_coef: -0.398867
+        median_coef: -0.2914363
+        max_coef: -0.2385297
+      - cluster_id: 9
+        cluster_size: 782
+        cluster_area: 341.63
+        cluster_p: 0.0009
+        peak_id: 100894
+        peak_ROI: medialorbitofrontal
+        min_coef: -0.3252997
+        median_coef: -0.2692332
+        max_coef: -0.2179197
+    age:
+      n_clusters: 7
+      coef_summary:
+        min: -0.9907
+        median: -0.0747
+        max: 0.6636
+      cluster_summary:
+      - cluster_id: 1
+        cluster_size: 9860
+        cluster_area: 4148.25
+        cluster_p: 0.0001
+        peak_id: 116150
+        peak_ROI: precentral
+        min_coef: -0.9907003
+        median_coef: -0.5383708
+        max_coef: -0.3245986
+      - cluster_id: 2
+        cluster_size: 4586
+        cluster_area: 2876.79
+        cluster_p: 0.0001
+        peak_id: 125922
+        peak_ROI: cuneus
+        min_coef: -0.6395648
+        median_coef: -0.3886855
+        max_coef: -0.1932986
+      - cluster_id: 3
+        cluster_size: 2275
+        cluster_area: 1890.03
+        cluster_p: 0.0001
+        peak_id: 114303
+        peak_ROI: lingual
+        min_coef: -0.5420384
+        median_coef: -0.3947461
+        max_coef: -0.1995188
+      - cluster_id: 4
+        cluster_size: 2159
+        cluster_area: 977.68
+        cluster_p: 0.0001
+        peak_id: 37778
+        peak_ROI: insula
+        min_coef: 0.3129025
+        median_coef: 0.4823366
+        max_coef: 0.6635633
+      - cluster_id: 5
+        cluster_size: 1219
+        cluster_area: 916.65
+        cluster_p: 0.0001
+        peak_id: 125089
+        peak_ROI: superiorfrontal
+        min_coef: -0.9414759
+        median_coef: -0.716828
+        max_coef: -0.44842
+      - cluster_id: 6
+        cluster_size: 417
+        cluster_area: 267.43
+        cluster_p: 0.0049
+        peak_id: 157023
+        peak_ROI: pericalcarine
+        min_coef: -0.2888924
+        median_coef: -0.2539866
+        max_coef: -0.1997602
+      - cluster_id: 7
+        cluster_size: 404
+        cluster_area: 198.84
+        cluster_p: 0.0231
+        peak_id: 101841
+        peak_ROI: parahippocampal
+        min_coef: 0.3143913
+        median_coef: 0.4102138
+        max_coef: 0.4595815
+    sexFemale:
+      n_clusters: 6
+      coef_summary:
+        min: -1.798
+        median: -0.4994
+        max: 0.7337
+      cluster_summary:
+      - cluster_id: 1
+        cluster_size: 66953
+        cluster_area: 33701.53
+        cluster_p: 0.0001
+        peak_id: 163125
+        peak_ROI: insula
+        min_coef: -1.7980129
+        median_coef: -0.7156397
+        max_coef: -0.2219113
+      - cluster_id: 2
+        cluster_size: 4282
+        cluster_area: 2603.7
+        cluster_p: 0.0001
+        peak_id: 145913
+        peak_ROI: rostralmiddlefrontal
+        min_coef: -1.20123
+        median_coef: -0.8047203
+        max_coef: -0.4845101
+      - cluster_id: 3
+        cluster_size: 2869
+        cluster_area: 1223.94
+        cluster_p: 0.0001
+        peak_id: 5801
+        peak_ROI: caudalanteriorcingulate
+        min_coef: -1.1407923
+        median_coef: -0.7650065
+        max_coef: -0.3693095
+      - cluster_id: 4
+        cluster_size: 2063
+        cluster_area: 1029.02
+        cluster_p: 0.0001
+        peak_id: 110781
+        peak_ROI: medialorbitofrontal
+        min_coef: -1.2388201
+        median_coef: -0.7098681
+        max_coef: -0.4288619
+      - cluster_id: 5
+        cluster_size: 905
+        cluster_area: 502.02
+        cluster_p: 0.0001
+        peak_id: 149587
+        peak_ROI: superiorfrontal
+        min_coef: -0.7916112
+        median_coef: -0.6520335
+        max_coef: -0.4969384
+      - cluster_id: 6
+        cluster_size: 828
+        cluster_area: 454.4
+        cluster_p: 0.0001
+        peak_id: 71953
+        peak_ROI: superiorfrontal
+        min_coef: -0.6836844
+        median_coef: -0.5751145
+        max_coef: -0.4673983
+cluster_correction:
+  mcz:
+    fwhm: 16.0
+    cluster_forming_threshold: 30.0
+    cwp_threshold: 0.025
+tfce_correction: ''
+tfce_results: ''
+covariance_between_terms: ''
+random_seed: 3108
+date: '2026-12-09'
+computation_time_min: 2.210384
+verywise_version: 1.3.10

@@ -1,0 +1,91 @@
+Loaded verywise 1.3.10
+── Linear model ──────────────────────────────────────────── verywise v1.3.10 ──
+• Outcome: Left hemisphere - White/gray matter intensity ratio
+• Model: ~ postnatal_stress_z + age + sex + ethnicity + prenatal_smoking +
+  prenatal_alcohol + euler_lh + euler_rh
+
+── User input validation and set-up ────────────────────────────────────────────
+⠙ Input and output paths
+✔ Input and output paths [13ms]
+
+⠙ Check settings and prepare environment
+ℹ Using FreeSurfer version 6.0.0
+⠙ Check settings and prepare environment✔ Check settings and prepare environment [1.1s]
+
+⠙ Load and transform phenotype
+✔ Load and transform phenotype [2.3s]
+
+• Phenotype: 30 datasets of dimensions 2285 x 235.
+
+── Brain data processing ───────────────────────────────────────────────────────
+⠙ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/PhD/ELS…
+✔ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/PhD/ELS…
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 17,649 vertices (11%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [9.2s]
+
+→ Ready to run 146193 models (split in 147 chunks).
+
+── Statistical model fitting ───────────────────────────────────────────────────
+⠙ Pre-compute design matrices
+✔ Pre-compute design matrices [59ms]
+
+ℹ model includes 10 parameters and 2275 residual degrees of freedom
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [141ms]
+
+⠙ Fitting linear models... this may take some time
+ℹ Check the 'lh.w_g.pct.progress.log' file for updates.
+⠙ Fitting linear models... this may take some timeUsing cluster of 64 workers
+⠙ Fitting linear models... this may take some time✔ Fitting linear models... this may take some time [41.6s]
+
+
+── Post-processing ─────────────────────────────────────────────────────────────
+ℹ Convert coefficients, SEs, and p-values to .mgh format
+✔ Convert coefficients, SEs, and p-values to .mgh format [8.5s]
+
+Model fit summary
+• R²:          0.0663 [0.0086, 0.1432] * median [range]
+• Adjusted R²: 0.0626 [0.0046, 0.1398]
+• Residual SD: 3.3737 [1.5521, 5.1933]
+• AIC:         12053.7559 [8505.582, 14024.9961]
+ℹ Estimated smoothness = 15
+⠙ Clusterwise correction (MCZ)
+✔ Clusterwise correction (MCZ) [21s]
+
+ℹ MCZ cluster-wise correction
+Model estimates
+• (Intercept):             1 clusters  | 41.1122 [16.9138, 50.1322] * median
+  coef [range]
+• postnatal_stress_z:      2 clusters  | -0.111 [-0.3935, 0.1816]
+• age:                     2 clusters  | -0.423 [-1.2246, 0.3459]
+• sexFemale:               1 clusters  | -0.7034 [-1.7641, 1.0429]
+• ethnicitynon-European:   11 clusters | -0.341 [-1.28, 0.6792]
+• ethnicityother European: 0 clusters  |
+• prenatal_smoking:        0 clusters  |
+• prenatal_alcohol:        1 clusters  | 0.0963 [-0.1419, 0.3856]
+• euler_lh:                1 clusters  | -0.0136 [-0.0481, 0.0026]
+• euler_rh:                8 clusters  | -0.0066 [-0.025, 0.0132]
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+$coef
+A Filebacked Big Matrix of type 'float' with 10 rows and 163842 columns.
+
+$se
+A Filebacked Big Matrix of type 'float' with 10 rows and 163842 columns.
+
+$p
+A Filebacked Big Matrix of type 'float' with 10 rows and 163842 columns.
+
+$mfit
+A Filebacked Big Matrix of type 'float' with 4 rows and 163842 columns.
+
+$resid
+A Filebacked Big Matrix of type 'float' with 2285 rows and 163842 columns.
+
+$mcz_clust
+A Filebacked Big Matrix of type 'float' with 10 rows and 163842 columns.
+

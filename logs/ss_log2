@@ -1,0 +1,10 @@
+Loaded verywise 1.3.10
+⠙ Build (rh, w_g.pct) super-subject matrix
+ℹ 2285/2285 surf files found.
+⠙ Build (rh, w_g.pct) super-subject matrix✔ Build (rh, w_g.pct) super-subject matrix [22s]
+
+⠙ Populate super-subject matrix
+Using cluster of 64 workers
+⠙ Populate super-subject matrix• saving supersubject matrix to .rds file.
+⠙ Populate super-subject matrix✔ Populate super-subject matrix [6m 34.5s]
+

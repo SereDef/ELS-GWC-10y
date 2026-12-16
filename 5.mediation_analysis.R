@@ -1,120 +1,76 @@
-require(QDECR)
-require(bigstatsr)
+library(verywise)
+library(mice)
+require(mediation)
+
+# Setup =======================================================================
+
+proj_dir <- "/gpfs/work2/0/einf1049/scratch/sdefina/PhD"
+
+data_dir <- file.path(proj_dir, "data")
+outp_dir <- file.path(proj_dir, "ELS-GWC-10y", "results")
+
+ss_dir <- file.path(outp_dir, "ss")
+
+pheno_file <- file.path(data_dir, "ELS_brain_sample_rev1.rds")
 
 # ===================================================================
-# STEP 1 : extract mean outcome values among significant clusters
+# STEP 1 : extract mean outcome among significant clusters
 
-res_path <- '~/ELS_ICM/QDECR_results_040324'
+pre_dir <- file.path(outp_dir, "pre_confadj")
+pos_dir <- file.path(outp_dir, "pos_confadj")
 
-# Note: Error: File '[...]_mgh_backend.bk' already exists. 
-# I overwrite QDECR::reload
+results_to_extract <- list(
+  list(hemi='lh', measure='w_g.pct', term='prenatal_stress_z',  res_dir=pre_dir),
+  list(hemi='rh', measure='w_g.pct', term='prenatal_stress_z',  res_dir=pre_dir),
+  list(hemi='lh', measure='w_g.pct', term='postnatal_stress_z', res_dir=pos_dir),
+  list(hemi='rh', measure='w_g.pct', term='postnatal_stress_z', res_dir=pos_dir)
+)
 
-qdecr_load2 <- function(path, reload = FALSE) {
-  if (!file.exists(path)) stop("Provided path does not exist.")
-  if (dir.exists(path)) {
-    # nc <- nchar(path)
-    # end <- substring(path, nc, nc)
-    # if (end == "/") path <- substring(path, 1, nc - 1)
-    # path <- paste0(path, "/", basename(path), ".rds")
-    # Once at it I simplify this
-    rsdpath <- file.path(path, paste0(basename(path), ".rds"))
-  }
-  x <- readRDS(rsdpath)
-  
-  if (reload) {
-  bk_name <- paste0(basename(path),"_mhg_reload_",format(Sys.Date(), '%d%m%y'))
-  if (file.exists(file.path(path, bk_name))) file.remove(file.path(path, bk_name))
-  x <- reload2(x, bk_name = file.path(path, bk_name))
-  }
-  
-  x
+means <- lapply(results_to_extract, function(p) {
+  do.call(significant_cluster_stats,
+          c(list(stat = "mean", ss_dir = ss_dir), p))
+})
+
+names(means) <- c("pre_lh", "pre_rh", "pos_lh", "pos_rh")
+
+for (nm in names(means)) {
+  df <- means[[nm]]
+  if (is.null(df)) next
+  cl <- df[, -1, drop = FALSE]
+  cat("\n==", nm, "==\n")
+  print(round(cor(cl), 2))
+  # means[[nm]]$cluster_mean <- rowMeans(cl)
 }
+ 
+names(means) <- c("pre_lh", "pre_rh", "pos_lh", "pos_rh")
 
-reload2 <- function(vw, bk_name, verbose = TRUE) {
-  vw$mgh <- QDECR:::qdecr_prep_mgh(vw$paths$dir_subj, vw$input$mgh_ids, vw$mask,
-                           vw$input$hemi, vw$input$measure, vw$input$fwhmc, vw$input$target,
-                           vw$input$n_cores, vw$paths$dir_tmp, vw$input$project,
-                           backing = bk_name, # vw$paths$backing_mgh, 
-                           verbose = verbose)
-  vw
-}
+cl_means <- Filter(Negate(is.null), lapply(means, function(df) {
+  if (is.null(df)) return(NULL)
+  cl <- df[, grep("_cluster[0-9]+$", names(df)), drop = FALSE]
+  data.frame(IDC = as.integer(sub("^sub-([0-9]+)_.*", "\\1", df$folder_id)),
+             m   = rowMeans(cl))
+}))
 
-mean_sign_vert <- function(hemi, model, expo, outc = 'w_g.pct') {
+clusters <- Reduce(function(a, b) merge(a, b, by = "IDC", all = TRUE),
+                   Map(function(d, nm) setNames(d, c("IDC", nm)),
+                       cl_means, names(cl_means)))
 
-  res <- qdecr_load2(file.path(res_path, paste(hemi, model, outc, sep ='.')), reload = TRUE)
-  
-  # Super-subject matrix
-  ss <- res$mgh
-  
-  # load clusters 
-  clust <- QDECR::load.mgh(gsub('voxel', 'ocn', res$stack$voxel.mgh[[expo]]))$x 
-  
-  # Significant (across all clusters) 
-  sv <- which(clust > 0)
-  
-  message(hemi, expo)
-  
-  mean_sv <- bigstatsr::big_colstats(ss, ind.row = sv)$sum / length(sv)
-  
-  return(mean_sv) 
-}
+write.csv(clusters, file.path(data_dir, 'avg_signif_clusters_rev1.csv'), row.names = FALSE)
 
-hemis <- c('lh', 'rh')
-models <- c('prenatal_stress_conf_adjusted', 'postnatal_stress_conf_adjusted')
-expos <- c('prenatal_stress_z', 'postnatal_stress_z')
+# ==============================================================
 
-# Get all combinations
-means_to_extract <- expand.grid(hemi = hemis, model = models)
-means_to_extract$expo <- rep(expos, each = 2)
+# add to the mids (complete data, identical across imputations)
+pheno <- readRDS(pheno_file)
 
-mean_vert_data <- as.data.frame(do.call(mapply, c(mean_sign_vert, means_to_extract)))
+add   <- clusters[match(pheno$data$IDC, clusters$IDC),
+                  setdiff(names(clusters), "IDC"), drop = FALSE]
+pheno <- mice::cbind(pheno, add)
 
-names(mean_vert_data) <- paste(means_to_extract$hemi, means_to_extract$expo, 'mean', sep='_')
-
-saveRDS(mean_vert_data, file='~/ELS_ICM/Data/mean_of_significant_vertices.rds')
 
 # ==============================================================
 # STEP 2 : mediation analysis 
-library(mice)
-require(miceadds)
-require(mediation)
 
-project_dir <- "~/ELS_ICM"
-setwd(project_dir)
-
-# sample <- readRDS(file.choose())
-sample <- readRDS(file.path(project_dir, "Data/ELS_brain_sample.rds"))
-
-# pren_domains <- c("pre_life_events","pre_contextual_risk","pre_parental_risk","pre_interpersonal_risk")
-# post_domains <- c("post_life_events","post_contextual_risk","post_parental_risk","post_interpersonal_risk","post_direct_victimization")
-
-# Compute sample z-scores 
-
-imp_list <- mice::complete(sample, action = "all")
-
-# Merge each imputed dataset with the extra columns and recalculate z scores for stress variables 
-imp_list <- lapply(imp_list, function(dat) {
-  prenatal_stress_z <- scale(dat$prenatal_stress)
-  postnatal_stress_z <- scale(dat$postnatal_stress)
-  cbind(dat, mean_vert_data, prenatal_stress_z, postnatal_stress_z)
-})
-
-# Convert back to a mids object
-sample <- miceadds::datalist2mids(imp_list)
-
-
-mediation_analysis <- function(df, expo, hemi = c('wb','lh','rh'), outcome = 'intern_score_13') {
-  
-  hemi = match.arg(hemi)
-  
-  if (hemi == 'wb') { # whole brain
-    # Construct mean mediator across hemispheres
-    mediator <- paste0(expo, '_mean')
-    df[, mediator] <- rowMeans(df[, paste(c('lh','rh'), mediator, sep='_')], na.rm = TRUE)
-    # grep(mediator, names(df))]) # make it explicit rather so that it is more robust
-  } else {
-    mediator <- paste(hemi, expo, 'mean', sep='_')
-  }
+mediation_analysis <- function(df, expo, mediator, outcome = 'intern_score_13') {
   
    # Check for NA/Inf
   if (any(is.na(df[, expo])) || any(is.infinite(df[, expo]))) {
@@ -161,13 +117,14 @@ mediation_analysis <- function(df, expo, hemi = c('wb','lh','rh'), outcome = 'in
     y.mod <- lm(as.formula(paste(outcome, '~', mediator, '+', expo, '+', covs)), data = df) # Fat mass in more or less normally distributed
   }
   
+  sd_y <- sd(df[, outcome], na.rm = TRUE) # standardize the estimates
   
-  med <- mediation::mediate(m.mod, y.mod, treat = expo, mediator = mediator, sims = 100)
+  med <- mediation::mediate(m.mod, y.mod, treat = expo, mediator = mediator, sims = 1000)
   
   # Return point estimates and confidence intervals
   c(ACME = med$d0, ACME_lower = med$d0.ci[1], ACME_upper = med$d0.ci[2],
     ADE = med$z0, ADE_lower = med$z0.ci[1], ADE_upper = med$z0.ci[2],
-    Total = med$tau.coef, Total_lower = med$tau.ci[1], Total_upper = med$tau.ci[2])
+    Total = med$tau.coef, Total_lower = med$tau.ci[1], Total_upper = med$tau.ci[2]) / sd_y
 }
 
 # Pooling function using Rubin's rules
@@ -211,37 +168,33 @@ pool_mediation_results <- function(med_results) {
 }
 
 
-run_mediation <- function(expo, outc, hemi) {
+run_mediation <- function(expo, outc, mediator) {
 
-  med_results <- lapply(1:sample$m, function(i) {
-    dat <- complete(sample, i)
-    med_res <- mediation_analysis(df = dat, expo = expo, outcome = outc, hemi = hemi)
+  med_results <- lapply(1:pheno$m, function(i) {
+    dat <- complete(pheno, i)
+    med_res <- mediation_analysis(df = dat, expo = expo, outcome = outc, mediator = mediator)
   })
   
   # Get pooled results
-  pooled_results <- pool_mediation_results(med_results)
-  
-  results_df <- do.call(rbind, pooled_results)
-  
-  return(results_df)
+  do.call(rbind, pool_mediation_results(med_results))
 }
 
 
-sink(file.path(project_dir, 'mediation_results.txt'))
+sink(file.path(proj_dir, '5.mediation_results.txt'))
 
-for (o in c('intern_score_13','tot_fat_percent_13')) { # 'intern_score_09','tot_fat_percent_09'
-  
-  hemi = 'wb' # lh, rh
+outc <- 'intern_score_13'
 
-  pre_med_results <- run_mediation(expo = 'prenatal_stress_z', outc = o, hemi = hemi)
-  pos_med_results <- run_mediation(expo = 'postnatal_stress_z', outc = o, hemi = hemi)
-  
-  cat('\n\nPrenatal stress - ', o, ' (',hemi,')\n')
-  print(pre_med_results)
-  
-  cat('\n\nPostnatal stress - ', o, ' (',hemi,')\n')
-  print(pos_med_results)
+models <- list(
+  list(expo = 'prenatal_stress_z',  mediator = 'pre_lh'),
+  list(expo = 'postnatal_stress_z', mediator = 'pos_lh'),
+  list(expo = 'postnatal_stress_z', mediator = 'pos_rh')
+)  
+
+for (m in models) {
+  cat('\n\n', m$expo, ' -> ', m$mediator, ' -> ', outc, '\n', sep = '')
+  print(run_mediation(expo = m$expo, outc = outc, mediator = m$mediator))
 }
 
 sink()
+
 

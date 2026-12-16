@@ -1,0 +1,6 @@
+"stack_number"	"stack_name"
+1	"(Intercept)"
+2	"prenatal_stress_z"
+3	"sexFemale"
+4	"age"
+5	"prenatal_stress_z:sexFemale"
