@@ -4,20 +4,12 @@ Vertex-wise associations between early-life stress (ELS) exposure during gestati
 ## Analytical pipeline 
  - **`1.els_brain_merge.R`**: reads the imputed ELS data mids object [ imputation procedure described in Defina et al. (2023)] and merges it with the necessary neuroimaging metadata
  - **`2.clean_and_filter.R`**: recode or rename variables, and perform sample selection
- - **`3.qdecr_analyses.R`**: main analyses = vertex-wise associations between each ELS exposure of interest and GWC.
-These steps were run in sequence using `run_pipeline.sh`.
- - **`4.figures.ipynb`**: jupyter notebook used to generate the figures included in the manuscript. 
+ - **`3.verywise_analyses.R`**: main analyses = vertex-wise associations between each ELS exposure of interest and GWC.
+ - **`4.descriptives.R`**,  **`4.plots.R`**: descriptives and figures 
+ - **`5.mediation_analysis.R`** the mediation analysis of ELS --> brain --> internalizing symptoms. 
 
 ## 3D brain surface maps
-Interactive 3D brain surface maps representing the associations examined in this project can be visualized using this [web application](https://seredef.shinyapps.io/brainmapp2/). 
-
+Interactive 3D brain surface maps representing the associations examined in this project can be visualized using this [web application](https://datinmanzoni-els-gwc-10y.share.connect.posit.cloud).
+ 
 ### Running the application locally 
-The 3D brain surface reconstructions (especially the high-resolution ones) may be faster to compute on your local machine. 
-To run the application locally (assuming a UNIX system with Python installed):
-```
-git clone https://github.com/SereDef/ELS-GWC-project
-cd src_shiny_app
-pip install -r requirements.txt
-
-shiny run --launch-browser app.py
-```
+Please follow instructions on the app/README
