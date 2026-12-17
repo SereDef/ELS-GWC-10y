@@ -5,11 +5,10 @@
 
 
 # Ignore all result files by default
-results/
 results/ss
 
 # But allow traversal into result subdirectories
-!results/**/**/
+!results/**/
 
 # Keep summaries
 !*.summary.yml
